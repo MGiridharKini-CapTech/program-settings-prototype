@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loyalty+ · Global Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f5f4f1; --surface: #ffffff; --surface2: #f9f8f6;
+  --border: #e8e5df; --border-strong: #d2cfc8;
+  --text: #1a1916; --text-2: #5c5a55; --text-3: #9b9890;
+  --accent: #2563eb; --accent-bg: #eff4ff; --accent-text: #1d4ed8;
+  --green: #16a34a; --green-bg: #f0fdf4; --green-text: #15803d;
+  --amber-bg: #fffbeb;
+  --red: #dc2626; --red-bg: #fef2f2;
+  --pink: #db2777;
+  --radius: 8px; --radius-lg: 12px;
+  --font: 'DM Sans', sans-serif; --mono: 'DM Mono', monospace;
+  --sidebar-w: 236px; --header-h: 52px; --transition: 120ms ease;
+}
+html { font-family: var(--font); font-size: 14px; color: var(--text); background: var(--bg); }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+.header {
+  height: var(--header-h); background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 20px; gap: 16px;
+  position: sticky; top: 0; z-index: 50;
+}
+.header-logo { display: flex; align-items: center; gap: 8px; }
+.header-logo svg { width: 22px; height: 22px; }
+.header-logo span { font-size: 15px; font-weight: 500; letter-spacing: -0.3px; }
+.sep { width: 1px; height: 20px; background: var(--border-strong); }
+.header-org { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.org-avatar { width: 24px; height: 24px; border-radius: 6px; background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.hbtn { height: 30px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); font-family: var(--font); font-size: 12px; color: var(--text-2); cursor: pointer; transition: var(--transition); }
+.hbtn:hover { background: var(--bg); }
+.hbtn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.hbtn.primary:hover { background: var(--accent-text); }
+
+.layout { display: flex; flex: 1; }
+
+.sidebar { width: var(--sidebar-w); min-width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border); position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow-y: auto; display: flex; flex-direction: column; }
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+.sb-group { padding: 16px 0 8px; }
+.sb-label { font-size: 10px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); padding: 0 16px 5px; }
+.nav-item { display: flex; align-items: center; gap: 7px; padding: 7px 16px; font-size: 13px; color: var(--text-2); cursor: pointer; border-left: 2px solid transparent; transition: var(--transition); user-select: none; }
+.nav-item:hover { color: var(--text); background: var(--bg); }
+.nav-item.active { color: var(--accent); background: var(--accent-bg); border-left-color: var(--accent); font-weight: 500; }
+.nav-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--pink); margin-left: auto; flex-shrink: 0; }
+.b-new { font-size: 9px; font-weight: 500; letter-spacing: 0.03em; background: var(--pink); color: #fff; padding: 1px 5px; border-radius: 4px; margin-left: auto; }
+
+.main { flex: 1; padding: 32px 40px; max-width: 880px; }
+.section { display: none; }
+.section.active { display: block; }
+.page-header { margin-bottom: 24px; }
+.page-title { font-size: 20px; font-weight: 500; letter-spacing: -0.4px; margin-bottom: 3px; }
+.page-sub { font-size: 13px; color: var(--text-2); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 16px; overflow: hidden; }
+.card-header { padding: 15px 20px 13px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.card-header-left { flex: 1; }
+.card-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.card-desc { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+.card-body { padding: 0 20px; }
+.card-footer { padding: 11px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+.row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; gap: 20px; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: none; }
+.row-left { flex: 1; min-width: 0; }
+.row-label { font-size: 13px; color: var(--text); }
+.row-desc { font-size: 11px; color: var(--text-3); margin-top: 2px; line-height: 1.45; }
+.row-right { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+
+.toggle { position: relative; width: 36px; height: 20px; flex-shrink: 0; cursor: pointer; }
+.toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle-track { position: absolute; inset: 0; background: #d1d5db; border-radius: 10px; transition: background 0.2s; }
+.toggle-thumb { position: absolute; width: 14px; height: 14px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.2s; pointer-events: none; }
+.toggle input:checked ~ .toggle-track { background: var(--green); }
+.toggle input:checked ~ .toggle-thumb { transform: translateX(16px); }
+
+select, input[type="text"], input[type="number"] { font-family: var(--font); font-size: 12px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); outline: none; transition: var(--transition); }
+select:hover, input:hover { border-color: #b0acaa; }
+select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+select { cursor: pointer; }
+.input-n { width: 72px; text-align: center; }
+.sel-wide { min-width: 160px; }
+
+.btn { font-family: var(--font); font-size: 12px; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2); cursor: pointer; transition: var(--transition); white-space: nowrap; }
+.btn:hover { background: var(--bg); color: var(--text); }
+.btn-p { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-p:hover { background: var(--accent-text); border-color: var(--accent-text); }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+.btn-del { border-color: #fca5a5; color: var(--red); }
+.btn-del:hover { background: var(--red-bg); }
+
+.badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 7px; border-radius: 4px; }
+.b-live { background: var(--green-bg); color: var(--green-text); }
+.b-def { background: var(--bg); color: var(--text-2); border: 1px solid var(--border-strong); }
+.b-info { background: var(--accent-bg); color: var(--accent-text); }
+.b-pink { background: var(--pink); color: #fff; font-size: 10px; padding: 2px 6px; font-weight: 500; border-radius: 4px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { font-size: 11px; font-weight: 500; color: var(--text-3); text-align: left; padding: 9px 14px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface2); }
+
+.note { display: flex; gap: 9px; background: var(--amber-bg); border: 1px solid #fde68a; border-radius: var(--radius); padding: 10px 14px; font-size: 12px; color: #92400e; line-height: 1.5; margin-bottom: 16px; }
+.note-info { background: var(--accent-bg); border-color: #bfdbfe; color: var(--accent-text); }
+
+.radio-group { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+.radio-opt { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: var(--transition); }
+.radio-opt:hover { border-color: var(--border-strong); background: var(--surface2); }
+.radio-opt.sel { border-color: var(--accent); background: var(--accent-bg); }
+.radio-opt input { margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.ro-label { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.ro-desc { font-size: 11px; color: var(--text-2); }
+
+.drag-list { display: flex; flex-direction: column; gap: 7px; }
+.drag-item { display: flex; align-items: center; padding: 11px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); cursor: grab; transition: var(--transition); gap: 10px; }
+.drag-item:hover { border-color: var(--border-strong); }
+.drag-item.dragging { opacity: 0.35; }
+.drag-handle { color: var(--text-3); font-size: 15px; flex-shrink: 0; }
+.drag-label { font-size: 13px; font-weight: 500; flex: 1; }
+
+.cur-icon { width: 34px; height: 34px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.32); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border-radius: var(--radius-lg); width: 580px; max-width: 96vw; max-height: 90vh; overflow-y: auto; border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(0,0,0,0.13); }
+.modal-hdr { padding: 19px 22px 15px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; }
+.modal-title { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+.modal-sub { font-size: 12px; color: var(--text-3); }
+.modal-x { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: none; background: none; cursor: pointer; color: var(--text-3); font-size: 18px; border-radius: var(--radius); transition: var(--transition); }
+.modal-x:hover { background: var(--bg); color: var(--text); }
+.modal-body { padding: 18px 22px; }
+.modal-ftr { padding: 13px 22px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+.fg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.ff { display: flex; flex-direction: column; gap: 5px; }
+.fl { font-size: 12px; color: var(--text-2); font-weight: 500; }
+.ff input, .ff select { font-size: 13px; padding: 7px 10px; width: 100%; }
+.f2 { grid-column: 1 / -1; }
+.inline { display: flex; align-items: center; gap: 8px; }
+
+.empty { text-align: center; padding: 36px 20px; color: var(--text-3); font-size: 13px; }
+
+#toast { position: fixed; bottom: 26px; right: 26px; z-index: 300; background: #1a1916; color: #fff; font-size: 13px; padding: 9px 18px; border-radius: var(--radius); opacity: 0; transform: translateY(8px); transition: opacity 0.18s, transform 0.18s; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">
+    <svg viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="6" fill="#2563eb"/><path d="M6 11c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="11" r="2" fill="#fff"/></svg>
+    <span>Loyalty+</span>
+  </div>
+  <div class="sep"></div>
+  <div class="header-org">
+    <div class="org-avatar">B</div>
+    Blue · Default Program
+  </div>
+  <div class="header-right">
+    <button class="hbtn">View change log</button>
+    <button class="hbtn primary" onclick="toast('Changes saved')">Save changes</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sb-group">
+    <div class="sb-label">Program settings</div>
+    <div class="nav-item active" onclick="nav('tiers',this)">Tiers</div>
+    <div class="nav-item" onclick="nav('points',this)">Points</div>
+    <div class="nav-item" onclick="nav('payment',this)">Payment methods</div>
+    <div class="nav-item" onclick="nav('comms',this)">Communication channels</div>
+    <div class="nav-item" onclick="nav('liability',this)">Liability settings</div>
+    <div class="nav-item" onclick="nav('partners',this)">Partner &amp; subscription programs</div>
+    <div class="nav-item" onclick="nav('mlp',this)">Multi loyalty program</div>
+  </div>
+  <div class="sb-group">
+    <div class="sb-label">Advanced</div>
+    <div class="nav-item" onclick="nav('milestones',this)">Milestones</div>
+    <div class="nav-item" onclick="nav('friends',this)">Friends &amp; family</div>
+    <div class="nav-item" onclick="nav('delayed',this)">Delayed accrual</div>
+    <div class="nav-item" onclick="nav('rewards',this)">Reward currencies <span class="nav-dot"></span></div>
+    <div class="nav-item" onclick="nav('limits',this)">Points allocation limits</div>
+    <div class="nav-item" onclick="nav('promotions',this)">Loyalty promotions <span class="nav-dot"></span></div>
+  </div>
+  <div class="sb-group">
+    <div class="sb-label">System</div>
+    <div class="nav-item" onclick="nav('system',this)">System &amp; integrations</div>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- TIERS -->
+<div class="section active" id="sec-tiers">
+  <div class="page-header"><div class="page-title">Tiers</div><div class="page-sub">Eligibility criteria, upgrade logic, and validity settings for tier progression</div></div>
+  <div class="note"><span>ⓘ</span><span>Eligibility criteria and upgrade type are the same for all tiers. Only the threshold value differs per tier.</span></div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Eligibility &amp; upgrade</div><div class="card-desc">Define what qualifies a customer for a tier upgrade</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">KPI</div></div>
+        <select class="sel-wide"><option>Tracker value</option><option>Points value</option><option>Bill amount</option></select>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Tracker 1</div><div class="row-desc">Primary eligibility condition</div></div>
+        <div class="row-right">
+          <select><option>Yearly spend</option><option>Yearly rentals</option><option>Transaction count</option></select>
+          <select><option>Calendar Yr Spend</option><option>Rolling 12 months</option></select>
+          <select class="sel-wide"><option>Issue points then upgrade</option><option>Upgrade only</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Tracker 2</div><div class="row-desc">Optional secondary tracker (OR condition)</div></div>
+        <div class="row-right">
+          <select><option>Yearly Rentals</option><option>Yearly spend</option></select>
+          <select><option>Calendar Yr Rental</option><option>Rolling 12 months</option></select>
+          <select class="sel-wide"><option>Issue points then upgrade</option><option>Upgrade only</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Max trackers in upgrade / downgrade evaluation</div><div class="row-desc">Maximum trackers considered when evaluating tier transitions</div></div>
+        <input type="number" class="input-n" value="2">
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Additional trackers in slab upgrade &amp; renewal</div><div class="row-desc">Extra tracker slots available during slab-based upgrade and renewal cycles</div></div>
+        <input type="number" class="input-n" value="3">
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Validate downgrade on return transaction</div><div class="row-desc">Triggers a downgrade end-of-day if the transaction that caused the upgrade is returned</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Downgrade behaviour</div><div class="card-desc">Controls for when and how tier downgrades are applied</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable daily downgrade check</div><div class="row-desc">Evaluates downgrade eligibility every day rather than at period end</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Validity</div><div class="card-desc">If not set, tier is valid until the next upgrade event</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Validity period</div></div>
+        <select class="sel-wide"><option>Until next registration date</option><option>Fixed period</option><option>Never expires</option></select>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Minimum duration</div></div>
+        <div class="inline"><input type="number" class="input-n" value="6"><select><option>Month(s)</option><option>Year(s)</option><option>Day(s)</option></select></div>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Check tier expiry daily</div><div class="row-desc">If off, validity checks run only on the last day of each month</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Extend available points to new cycle</div><div class="row-desc">Applies to points configured with tier-based expiry dates</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Tier settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- POINTS -->
+<div class="section" id="sec-points">
+  <div class="page-header"><div class="page-title">Points</div><div class="page-sub">Earning rules, decimal precision, transfer controls, and expiry behaviour</div></div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Precision &amp; rounding</div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Round off decimal earnings by</div><div class="row-desc">Applies to earn, return, re-evaluation, redemption reversal, and manual adjustments. Internal calculations always use 3 decimal places.</div></div>
+        <select class="sel-wide"><option>0 decimal places</option><option>1 decimal place</option><option>2 decimal places</option></select>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Currency rounding strategy</div><div class="row-desc">Direction of rounding during decimal conversion</div></div>
+        <select class="sel-wide"><option>Round half up</option><option>Round half down</option><option>Round half even (banker's)</option><option>Round ceiling</option><option>Round floor</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Earning controls</div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Points redemption threshold</div><div class="row-desc">Minimum points required before a customer can redeem</div></div>
+        <input type="number" class="input-n" value="1">
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable points ledger</div><div class="row-desc">Maintain a full ledger record of all point transactions for audit and traceability</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Capture source value on points awarded</div><div class="row-desc">Record the bill or transaction value at the time points are issued</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable alternate currency</div><div class="row-desc">Allow points to be issued and redeemed in an alternate reward currency</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Allow points to reward conversion</div><div class="row-desc">Permit conversion of earned points into rewards such as vouchers, cashback, or catalog items</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Allow promised points conversion</div><div class="row-desc">Enable manual or event-triggered conversion of promised points</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Points transfer</div><div class="card-desc">Define transfer limits for customers and groups. Points will be capped to the earliest met condition.</div></div>
+      <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+    </div>
+    <div class="card-body" style="padding-bottom:4px">
+
+      <!-- accordion helper styles injected inline for scoping -->
+      <style>
+        .acc-row { border-bottom: 1px solid var(--border); }
+        .acc-row:last-child { border-bottom: none; }
+        .acc-head { display:flex; align-items:center; justify-content:space-between; padding: 13px 0; cursor:pointer; user-select:none; }
+        .acc-head-left { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:var(--text); }
+        .acc-chevron { font-size:11px; color:var(--text-3); transition:transform 0.18s; flex-shrink:0; }
+        .acc-chevron.open { transform:rotate(90deg); }
+        .acc-badge { font-size:11px; color:var(--text-3); margin-left:auto; margin-right:12px; }
+        .acc-body { display:none; padding-bottom:16px; }
+        .acc-body.open { display:block; }
+        .acc-section-title { font-size:11px; font-weight:500; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-3); margin: 14px 0 8px 0; }
+        .acc-sub-title { font-size:12px; font-weight:500; color:var(--text-2); margin: 12px 0 6px 0; }
+        .acc-field-row { display:flex; align-items:center; justify-content:space-between; padding: 7px 0; gap:12px; }
+        .acc-field-label { font-size:13px; color:var(--text); }
+        .acc-radio-row { display:flex; align-items:center; gap:16px; margin-bottom:8px; }
+        .acc-radio-opt { display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; }
+        .acc-radio-opt input { accent-color:var(--accent); }
+        .limit-select { font-size:12px; padding:5px 9px; border:1px solid var(--border-strong); border-radius:var(--radius); background:var(--surface); color:var(--text); min-width:120px; }
+        .limit-input { font-size:12px; padding:5px 9px; border:1px solid var(--border-strong); border-radius:var(--radius); background:var(--surface); color:var(--text); width:110px; }
+        .same-as-row { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:12px; color:var(--text-2); }
+        .same-as-row input[type=checkbox] { accent-color:var(--accent); }
+      </style>
+
+      <!-- Individual → Individual -->
+      <div class="acc-row">
+        <div class="acc-head" onclick="toggleAcc('acc-i2i')">
+          <div class="acc-head-left"><span class="acc-chevron open" id="chev-acc-i2i">▶</span>Points transfer from individual to individual</div>
+          <span class="acc-badge">Limit set</span>
+        </div>
+        <div class="acc-body open" id="acc-i2i">
+          <div class="acc-radio-row">
+            <label class="acc-radio-opt"><input type="radio" name="i2i-mode" checked> No limit</label>
+            <label class="acc-radio-opt"><input type="radio" name="i2i-mode"> Set limit</label>
+          </div>
+          <div class="same-as-row">
+            <input type="checkbox" id="i2i-sameas">
+            <label for="i2i-sameas">Same as</label>
+            <select class="limit-select" style="min-width:160px"><option>Select</option><option>Individual → Group</option><option>Group → Individual</option><option>Group → Group</option></select>
+          </div>
+          <div class="acc-section-title">Transaction level</div>
+          <div class="acc-field-row">
+            <span class="acc-field-label">Maximum points in single transfer</span>
+            <div style="display:flex;gap:8px">
+              <select class="limit-select"><option>Specific value</option><option>No limit</option></select>
+              <input class="limit-input" type="number" value="100000000">
+            </div>
+          </div>
+          <div class="acc-section-title">Customer level</div>
+          <div class="acc-sub-title">Maximum points to be transferred</div>
+          <div class="acc-field-row"><span class="acc-field-label">In a day</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 7 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 30 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-sub-title">Number of times points can be transferred</div>
+          <div class="acc-field-row"><span class="acc-field-label">In a day</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 7 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 30 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+        </div>
+      </div>
+
+      <!-- Individual → Group -->
+      <div class="acc-row">
+        <div class="acc-head" onclick="toggleAcc('acc-i2g')">
+          <div class="acc-head-left"><span class="acc-chevron" id="chev-acc-i2g">▶</span>Points transfer from individual to group</div>
+          <span class="acc-badge">Limit set</span>
+        </div>
+        <div class="acc-body" id="acc-i2g">
+          <div class="acc-radio-row">
+            <label class="acc-radio-opt"><input type="radio" name="i2g-mode"> No limit</label>
+            <label class="acc-radio-opt"><input type="radio" name="i2g-mode" checked> Set limit</label>
+          </div>
+          <div class="same-as-row">
+            <input type="checkbox" id="i2g-sameas">
+            <label for="i2g-sameas">Same as</label>
+            <select class="limit-select" style="min-width:160px"><option>Select</option><option>Individual → Individual</option><option>Group → Individual</option><option>Group → Group</option></select>
+          </div>
+          <div class="acc-section-title">Transaction level</div>
+          <div class="acc-field-row">
+            <span class="acc-field-label">Maximum points in single transfer</span>
+            <div style="display:flex;gap:8px">
+              <select class="limit-select"><option>No limit</option><option>Specific value</option></select>
+              <input class="limit-input" type="number" placeholder="—" disabled style="opacity:.4">
+            </div>
+          </div>
+          <div class="acc-section-title">Customer level</div>
+          <div class="acc-sub-title">Maximum points to be transferred</div>
+          <div class="acc-field-row"><span class="acc-field-label">In a day</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 7 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 30 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-sub-title">Number of times points can be transferred</div>
+          <div class="acc-field-row"><span class="acc-field-label">In a day</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 7 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 30 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+        </div>
+      </div>
+
+      <!-- Group → Individual -->
+      <div class="acc-row">
+        <div class="acc-head" onclick="toggleAcc('acc-g2i')">
+          <div class="acc-head-left"><span class="acc-chevron" id="chev-acc-g2i">▶</span>Points transfer from group to individual</div>
+          <span class="acc-badge">Limit set</span>
+        </div>
+        <div class="acc-body" id="acc-g2i">
+          <div class="acc-radio-row">
+            <label class="acc-radio-opt"><input type="radio" name="g2i-mode"> No limit</label>
+            <label class="acc-radio-opt"><input type="radio" name="g2i-mode" checked> Set limit</label>
+          </div>
+          <div class="same-as-row">
+            <input type="checkbox" id="g2i-sameas">
+            <label for="g2i-sameas">Same as</label>
+            <select class="limit-select" style="min-width:160px"><option>Select</option><option>Individual → Individual</option><option>Individual → Group</option><option>Group → Group</option></select>
+          </div>
+          <div class="acc-section-title">Transaction level</div>
+          <div class="acc-field-row">
+            <span class="acc-field-label">Maximum points in single transfer</span>
+            <div style="display:flex;gap:8px">
+              <select class="limit-select"><option>No limit</option><option>Specific value</option></select>
+              <input class="limit-input" type="number" placeholder="—" disabled style="opacity:.4">
+            </div>
+          </div>
+          <div class="acc-section-title">Customer level</div>
+          <div class="acc-sub-title">Maximum points to be transferred</div>
+          <div class="acc-field-row"><span class="acc-field-label">In a day</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 7 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 30 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-sub-title">Number of times points can be transferred</div>
+          <div class="acc-field-row"><span class="acc-field-label">In a day</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 7 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+          <div class="acc-field-row"><span class="acc-field-label">In 30 days</span><select class="limit-select"><option>No limit</option><option>Specific value</option></select></div>
+        </div>
+      </div>
+
+      <!-- Group → Group -->
+      <div class="acc-row">
+        <div class="acc-head" onclick="toggleAcc('acc-g2g')">
+          <div class="acc-head-left"><span class="acc-chevron" id="chev-acc-g2g">▶</span>Points transfer from group to group</div>
+          <span class="acc-badge" style="color:var(--text-3)">No limit</span>
+        </div>
+        <div class="acc-body" id="acc-g2g">
+          <div class="acc-radio-row">
+            <label class="acc-radio-opt"><input type="radio" name="g2g-mode" checked> No limit</label>
+            <label class="acc-radio-opt"><input type="radio" name="g2g-mode"> Set limit</label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Return controls</div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Allow points redemption reversal</div><div class="row-desc">Enable reversal of a completed redemption, restoring points to the customer</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Allow return on target</div><div class="row-desc">Allow a return transaction to count against tracker targets</div></div>
+        <select><option>False</option><option>True</option></select>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Allow negative balance on return</div><div class="row-desc">Permit a customer's point balance to go negative when a return is processed</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Allow points to go negative due to return</div><div class="row-desc">Points balance can become negative specifically because of return transactions</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Expiry</div><div class="card-desc">Configure expiry calculation and rolling expiry behaviour</div></div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable new points expiry flow</div><div class="row-desc">Use the updated expiry calculation engine (recommended for new programs)</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Roll expiry even when 0 points are given</div><div class="row-desc">By default, expiry rolls only when at least 1 point is issued in the transaction</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row" style="border-top: 1px solid var(--border); margin-top:4px; padding-top:16px; border-bottom:none; flex-wrap:wrap; gap:10px">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:500;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px">Rolling expiry</div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div class="row" style="border-bottom:1px solid var(--border);padding:11px 0">
+              <div class="row-left"><div class="row-label">Points rolling expiry across program</div><div class="row-desc">Roll all point expiry dates to a single consolidated future date</div></div>
+              <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+            </div>
+            <div class="row" style="border-bottom:1px solid var(--border);padding:11px 0">
+              <div class="row-left"><div class="row-label">Rolling expiry strategy</div></div>
+              <select class="sel-wide"><option>Maximum expiry date</option><option>Fixed period from activity</option><option>Minimum expiry date</option></select>
+            </div>
+            <div class="row" style="border-bottom:1px solid var(--border);padding:11px 0">
+              <div class="row-left"><div class="row-label">Period</div></div>
+              <div class="inline"><input type="number" class="input-n" value="12"><select><option>Month(s)</option><option>Year(s)</option><option>Day(s)</option></select></div>
+            </div>
+            <div class="row" style="border-bottom:none;padding:11px 0 0">
+              <div class="row-left"><div class="row-label">Customer activities for expiry extension</div><div class="row-desc">Trigger expiry roll when any of these activities occur</div></div>
+              <div id="activity-pills" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;max-width:360px">
+                <span class="badge b-info" style="gap:5px">Transaction <span style="cursor:pointer;opacity:.7" onclick="removeActivityPill(this)">×</span></span>
+                <span class="badge b-info" style="gap:5px">Registration <span style="cursor:pointer;opacity:.7" onclick="removeActivityPill(this)">×</span></span>
+                <span class="badge b-info" style="gap:5px">Customer update <span style="cursor:pointer;opacity:.7" onclick="removeActivityPill(this)">×</span></span>
+                <select id="activity-add" onchange="addActivityPill(this)" style="font-size:12px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+                  <option value="">+ Add activity</option>
+                  <option value="Points redemption">Points redemption</option>
+                  <option value="Points transfer">Points transfer</option>
+                  <option value="Delayed accrual">Delayed accrual</option>
+                  <option value="Target completed">Target completed</option>
+                  <option value="Generic event">Generic event</option>
+                  <option value="Subscription">Subscription</option>
+                  <option value="Group join">Group join</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Points settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- PAYMENT METHODS -->
+<div class="section" id="sec-payment">
+  <div class="page-header"><div class="page-title">Payment methods</div><div class="page-sub">Restrict points allocation based on payment mode inside workflows</div></div>
+  <div class="note"><span>ⓘ</span><span>When enabled, only payment methods defined here apply to points allocation in workflows. Ensure <strong>all</strong> expected methods are defined.</span></div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Allocate points based on payment method</div><div class="card-desc">Enable to restrict point allocation by payment mode in workflows</div></div>
+      <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+    </div>
+    <div class="card-body" style="padding-top:12px;padding-bottom:12px">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn" onclick="openM('m-payment')">+ Add payment method</button></div>
+      <table>
+        <thead><tr><th>Method name</th><th>Payment mode</th><th>Attribute</th><th>Value</th><th></th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500">PLCC</td><td><span class="badge b-def">Cash</span></td><td style="color:var(--text-3)">—</td><td style="color:var(--text-3)">—</td><td><div style="display:flex;gap:6px"><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-del">Delete</button></div></td></tr>
+          <tr><td style="font-weight:500">Upi</td><td><span class="badge b-def">Upi</span></td><td style="font-family:var(--mono);font-size:11px">okhsbc</td><td style="font-family:var(--mono);font-size:11px">phonepe</td><td><div style="display:flex;gap:6px"><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-del">Delete</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNICATION CHANNELS -->
+<div class="section" id="sec-comms">
+  <div class="page-header"><div class="page-title">Communication channels</div><div class="page-sub">Configure how loyalty notifications are delivered to customers</div></div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Setup communication</div><div class="card-desc">Enable to configure channel preferences for this program</div></div>
+      <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Mandatory channels</div><div class="row-desc">Communication is sent via all selected channels simultaneously</div></div>
+        <div class="row-right" id="mandatory-pills">
+          <span class="badge b-info" style="gap:5px">SMS <span style="cursor:pointer;opacity:.7" onclick="removePill(this,'mandatory-pills','mandatory-add')">×</span></span>
+          <select id="mandatory-add" onchange="addPill(this,'mandatory-pills','mandatory-add')" style="font-size:12px;padding:5px 8px"><option value="">+ Add channel</option><option value="Email">Email</option><option value="Push">Push</option><option value="WhatsApp">WhatsApp</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Priority channels</div><div class="row-desc">Communication sent via one channel in order of priority</div></div>
+        <div class="row-right" id="priority-pills">
+          <span class="badge b-info" style="gap:5px">Email <span style="cursor:pointer;opacity:.7" onclick="removePill(this,'priority-pills','priority-add')">×</span></span>
+          <select id="priority-add" onchange="addPill(this,'priority-pills','priority-add')" style="font-size:12px;padding:5px 8px"><option value="">+ Add channel</option><option value="SMS">SMS</option><option value="Push">Push</option><option value="WhatsApp">WhatsApp</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Communication settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- LIABILITY -->
+<div class="section" id="sec-liability">
+  <div class="page-header"><div class="page-title">Liability settings</div><div class="page-sub">Define how liability is split for program points (excludes promotion points)</div></div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Liability split</div><div class="card-desc">Once enabled, customers can only be part of one supplementary program at a time</div></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm">View change log</button><button class="btn btn-sm btn-p">Edit</button></div>
+    </div>
+    <div class="card-body" style="padding-bottom:8px">
+      <table>
+        <thead><tr><th>Liability owner (ID)</th><th>Liability entity</th><th>Percentage</th></tr></thead>
+        <tbody><tr><td><div style="font-weight:500">AA CAR RENTAL</div><div style="font-size:11px;color:var(--text-3)">ID: 31</div></td><td><span class="badge b-def">Program</span></td><td><strong>100%</strong></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PARTNER & SUBSCRIPTION PROGRAMS -->
+<div class="section" id="sec-partners">
+  <div class="page-header"><div class="page-title">Partner &amp; subscription programs</div><div class="page-sub">Control how this program links with external partners and manages subscription enrollment</div></div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Partner program linking</div><div class="card-desc">Configure how customers connect to external partner loyalty programs</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable partner program linking</div><div class="row-desc">Allow customers to link their account to partner loyalty programs</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Supplementary partner program limit</div><div class="row-desc">Maximum number of partner programs a customer can be linked to simultaneously</div></div>
+        <input type="number" class="input-n" value="3">
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Downgrade tier on partner program expiry</div><div class="row-desc">Trigger a tier downgrade when a linked partner program expires</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Subscription program</div><div class="card-desc">Control how customers move between subscription programs</div></div>
+      <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+    </div>
+    <div class="card-body" style="padding-top:4px;padding-bottom:16px">
+      <p style="font-size:12px;color:var(--text-2);padding:10px 0 8px">When a customer is already in one subscription program and links to another:</p>
+      <div class="radio-group">
+        <label class="radio-opt sel" onclick="selRad(this,'sub')"><input type="radio" name="sub" checked><div><div class="ro-label">Auto-delink from current program</div><div class="ro-desc">Customer is automatically delinked from the current program when linking to a new one</div></div></label>
+        <label class="radio-opt" onclick="selRad(this,'sub')"><input type="radio" name="sub"><div><div class="ro-label">Block linking to another program</div><div class="ro-desc">Prevent linking to a second program while already active in one</div></div></label>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Partner & subscription settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- MULTI LOYALTY PROGRAM -->
+<div class="section" id="sec-mlp">
+  <div class="page-header"><div class="page-title">Multi loyalty program</div><div class="page-sub">Configure how customers participate across multiple loyalty programs simultaneously</div></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">MLP enrollment</div><div class="card-desc">Enable and control participation in multiple loyalty programs</div></div>
+      <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable group programs redemption in MLP</div><div class="row-desc">Allow redemption across group-level programs when MLP is active</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('MLP settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- MILESTONES & STREAKS -->
+<div class="section" id="sec-milestones">
+  <div class="page-header">
+    <div class="page-title">Milestones</div>
+    <div class="page-sub">Configure target tracking, milestone behaviour, and guardrails for promotion complexity</div>
+  </div>
+
+  <!-- Retro configuration -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-title">
+          Retro configuration
+          
+        </div>
+        <div class="card-desc">Configure retroactive target tracking behaviour</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Retro target tracking</div>
+          <div class="row-desc">Enable retroactive calculation for target achievements — past transactions are counted towards current targets</div>
+        </div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Target & award behaviour -->
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Target &amp; award behaviour</div><div class="card-desc">Control how targets are tracked and when awards are issued</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Enable award when target is achieved</div>
+          <div class="row-desc">Automatically issue points or rewards the moment a customer completes a target</div>
+        </div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Track KPI</div>
+          <div class="row-desc">Enable KPI-based tracking for target evaluation across trackers</div>
+        </div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Track customer activity from enrolment date</div>
+          <div class="row-desc">By default, retro activities are tracked from the milestone start date regardless of enrolment date. When enabled, all activities are tracked from the customer's enrolment date.</div>
+        </div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milestone settings -->
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Milestone settings</div><div class="card-desc">Sales or product-specific milestones for users such as retailers, wholesalers, dealers and distributors</div></div></div>
+    <div class="card-body">
+
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);padding:12px 0 4px">Return settings</div>
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Adjust milestone values on return within same group</div>
+          <div class="row-desc">On returns with a previous purchase date, points are adjusted to the subsequent periods or cycles within the same milestone group. Relevant when incentives are issued at end of period.</div>
+        </div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Line-item return on transaction amount</div>
+          <div class="row-desc">For line-item based milestones, define how a return on transaction amount adjusts the milestone value</div>
+        </div>
+        <div class="row-right">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;cursor:pointer">
+              <input type="radio" name="milestone-return" style="accent-color:var(--accent);margin-top:2px;flex-shrink:0">
+              <span>Prorate as per line item amount and adjust milestone value</span>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;cursor:pointer">
+              <input type="radio" name="milestone-return" checked style="accent-color:var(--accent);margin-top:2px;flex-shrink:0">
+              <span>Do not adjust milestone value</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);padding:16px 0 4px">Sales data sync</div>
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Offset days for sales calculation</div>
+          <div class="row-desc">Sales data from source systems is often synced with a delay of a few days. Milestone evaluation will occur this many days after the milestone period ends to incorporate the delay.</div>
+        </div>
+        <div class="row-right inline">
+          <input type="number" class="input-n" value="0">
+          <span style="font-size:13px;color:var(--text-2)">days</span>
+        </div>
+      </div>
+
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);padding:16px 0 4px">Leaderboard</div>
+      <div class="row">
+        <div class="row-left">
+          <div class="row-label">Leaderboard for milestone</div>
+          <div class="row-desc">Once enabled, the leaderboard will refresh every 24 hours</div>
+        </div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Configuration limits -->
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Configuration limits</div><div class="card-desc">Set guardrails to prevent overly complex promotion and milestone configurations</div></div></div>
+    <div class="card-body" style="padding-top:16px;padding-bottom:16px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max activities per promotion</div>
+          <input type="number" value="10" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max cycles (based on type)</div>
+          <input type="number" value="5" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max conditions per activity</div>
+          <input type="number" value="8" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max actions per activity</div>
+          <input type="number" value="6" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max uploads for individual targets</div>
+          <input type="number" value="3" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Milestone settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- FRIENDS & FAMILY -->
+<div class="section" id="sec-friends">
+  <div class="page-header"><div class="page-title">Friends &amp; family program</div><div class="page-sub">Configure secondary member participation and event contribution rules</div></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">General</div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Tier sync</div><div class="row-desc">All family group members share the same tier as the primary member</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable points contribution by secondary member</div><div class="row-desc">Secondary members' activity contributes to the primary member's point balance</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable user group loyalty</div><div class="row-desc">Allow group-level loyalty where the group collectively accrues and redeems points</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable fleet loyalty</div><div class="row-desc">Activate loyalty tracking for fleet-based customer groups (e.g. rental or delivery fleets)</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Event contributions</div><div class="card-desc">Select which events allow secondary member point contribution</div></div>
+    <div class="card-body">
+      <div class="row"><div class="row-left"><div class="row-label">Transaction events</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Generic events</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Registration event</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Customer update event</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Target completed event</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Points transfer event</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Delayed accrual event</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+      <div class="row"><div class="row-left"><div class="row-label">Secondary member group join event</div></div><label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label></div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Friends & family settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- DELAYED ACCRUAL -->
+<div class="section" id="sec-delayed">
+  <div class="page-header"><div class="page-title">Delayed accrual</div><div class="page-sub">Define how promised points are converted and when they expire</div></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Points conversion parameter</div><div class="card-desc">What date triggers the conversion of promised points</div></div>
+    <div class="card-body" style="padding-top:4px;padding-bottom:16px">
+      <div class="radio-group">
+        <label class="radio-opt sel" onclick="selRad(this,'da-c')"><input type="radio" name="da-c" checked><div><div class="ro-label">Bill date</div><div class="ro-desc">Conversion is triggered based on the original bill date</div></div></label>
+        <label class="radio-opt" onclick="selRad(this,'da-c')"><input type="radio" name="da-c"><div><div class="ro-label">Event processing date</div><div class="ro-desc">Conversion is triggered when the event was actually processed by the system</div></div></label>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Promised points expiry parameter</div><div class="card-desc">What date determines when promised points expire</div></div>
+    <div class="card-body" style="padding-top:4px;padding-bottom:16px">
+      <div class="radio-group">
+        <label class="radio-opt sel" onclick="selRad(this,'da-e')"><input type="radio" name="da-e" checked><div><div class="ro-label">Bill date</div><div class="ro-desc">Expiry is calculated from the original bill date</div></div></label>
+        <label class="radio-opt" onclick="selRad(this,'da-e')"><input type="radio" name="da-e"><div><div class="ro-label">Point conversion date</div><div class="ro-desc">Expiry is calculated from when the points were actually converted</div></div></label>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Delayed accrual settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- REWARD CURRENCIES -->
+<div class="section" id="sec-rewards">
+  <div class="page-header"><div class="page-title">Reward currencies</div><div class="page-sub">Alternative currencies that function like points across the loyalty program</div></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Currencies</div></div>
+    <div class="card-body" style="padding-top:12px;padding-bottom:12px">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn btn-p">+ New reward currency</button></div>
+      <table>
+        <thead><tr><th>Name</th><th>Duration / Status</th><th>Redeemable</th><th>Returnable</th><th>Last updated</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><div class="cur-icon">◎</div><div><div style="font-weight:500">Points</div><div style="display:flex;align-items:center;gap:5px;margin-top:2px"><span style="font-size:11px;color:var(--text-3)">By Capillary</span><span class="badge b-def" style="font-size:10px">Default</span></div></div></div></td>
+            <td><div style="font-size:12px">Inception – Never</div><div style="margin-top:3px"><span class="badge b-live">● Live</span></div></td>
+            <td>Yes</td><td>No</td><td style="color:var(--text-3)">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- LIMITS -->
+<div class="section" id="sec-limits">
+  <div class="page-header"><div class="page-title">Points allocation limits</div><div class="page-sub">Cap earnings per transaction or within a defined period. Max 10 limits allowed.</div></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Defined limits</div></div>
+    <div class="card-body" style="padding-top:12px;padding-bottom:12px">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn btn-p" onclick="openM('m-limit')">+ Add limit</button></div>
+      <div class="empty">⊘<br>No limits configured yet</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMOTIONS -->
+<div class="section" id="sec-promotions">
+  <div class="page-header"><div class="page-title">Loyalty promotions</div><div class="page-sub">Priority strategy, stacking rules, promotion controls, and custom metadata fields</div></div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Promotion controls</div><div class="card-desc">General settings that govern how promotions operate</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Max active promotions per program</div><div class="row-desc">Upper limit on simultaneously active promotions. Attempts beyond this will be rejected.</div></div>
+        <input type="number" class="input-n" value="100">
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable identifier in promotion creation</div><div class="row-desc">Require a unique identifier when creating new promotions to prevent duplicates</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Limit points against billing month</div><div class="row-desc">Evaluate points caps against the calendar billing month rather than a rolling window</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-title">Promotion priority order <span class="b-pink">New</span></div>
+        <div class="card-desc">Define the order for applying promotions. After priority order, promotions apply by oldest creation date.</div>
+      </div>
+      <button class="btn btn-sm">Know more ↗</button>
+    </div>
+    <div class="card-body" style="padding-top:14px;padding-bottom:14px">
+      <div class="drag-list" id="drag-list">
+        <div class="drag-item" draggable="true"><span class="drag-handle">⠿</span><span class="drag-label">Maximum points allocation</span><select style="font-size:11px;padding:4px 8px"><option>High to Low</option><option>Low to High</option></select></div>
+        <div class="drag-item" draggable="true"><span class="drag-handle">⠿</span><span class="drag-label">Promotion expiry</span><select style="font-size:11px;padding:4px 8px"><option>Earliest to Farthest</option><option>Farthest to Earliest</option></select></div>
+        <div class="drag-item" draggable="true"><span class="drag-handle">⠿</span><span class="drag-label">Promotion weightage</span><select style="font-size:11px;padding:4px 8px"><option>High to Low</option><option>Low to High</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-title">Promotion stacking strategy <span class="b-pink">New</span></div>
+        <div class="card-desc">Decide how multiple promotions apply together within a single transaction</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Multiple promotions at line-item level</div><div class="row-desc">Multiple promotions can be applied to a single line item per priority order</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Multiple promotions at transaction / bill level</div><div class="row-desc">Multiple promotions can be applied on a single transaction per priority order</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label" style="color:var(--text-2)">Multiple promotions on behavioural event</div><div class="row-desc">Multiple promotions can be applied on a single behavioural event per priority order</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" disabled><span class="toggle-track" style="opacity:.4"></span><span class="toggle-thumb" style="opacity:.4"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Custom fields</div><div class="card-desc">Add metadata fields to your promotions</div></div>
+      <button class="btn" onclick="openM('m-cf')">+ Create custom field</button>
+    </div>
+    <div class="card-body" style="padding-bottom:8px">
+      <table>
+        <thead><tr><th>Name</th><th>Type</th><th></th></tr></thead>
+        <tbody><tr><td style="font-weight:500">RR</td><td><span class="badge b-def">String</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-del">Delete</button></div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Promotion settings saved')">Save</button></div>
+  </div>
+</div>
+
+<!-- SYSTEM & INTEGRATIONS -->
+<div class="section" id="sec-system">
+  <div class="page-header"><div class="page-title">System &amp; integrations</div><div class="page-sub">Platform-level rollout flags, messaging infrastructure, and operational modes</div></div>
+  <div class="note note-info"><span>ⓘ</span><span>These settings affect platform-level behaviour. Changes should be coordinated with your implementation team.</span></div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Platform rollout</div><div class="card-desc">Master controls for enabling the EMF platform layer and special loyalty modes</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">EMF rollout status</div><div class="row-desc">Master switch for the Event Management Framework (EMF) platform layer</div></div>
+        <select><option>Enabled</option><option>Disabled</option></select>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">EMF tracker rollout mode</div><div class="row-desc">Determines whether the EMF tracker is in active processing mode</div></div>
+        <select><option>Active</option><option>Inactive</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Messaging &amp; queues</div><div class="card-desc">Infrastructure settings for how loyalty events are published internally</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable loyalty RMQ communication</div><div class="row-desc">Use RabbitMQ to publish loyalty events to downstream consumers</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">DVS comms bulk priority</div><div class="row-desc">Prioritise bulk Data Validation Service communication jobs in the message queue</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Enable bulk config update</div><div class="row-desc">Allow batch updates to configuration values without individual API calls per record</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Operational modes</div><div class="card-desc">Special modes that alter runtime behaviour for testing or edge cases</div></div></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-left"><div class="row-label">Simulation API mode</div><div class="row-desc">Run API calls in simulation — no real data is written. Useful for integration testing.</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-left"><div class="row-label">Revoke badge on return</div><div class="row-desc">Automatically revoke a badge if the transaction that earned it is later returned</div></div>
+        <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('System settings saved')">Save</button></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- MODAL: ADD LIMIT -->
+<div class="modal-overlay" id="m-limit">
+  <div class="modal">
+    <div class="modal-hdr"><div><div class="modal-title">Add points allocation limit</div><div class="modal-sub">Max 10 limits allowed</div></div><button class="modal-x" onclick="closeM('m-limit')">×</button></div>
+    <div class="modal-body">
+      <div class="fg">
+        <div class="ff"><label class="fl">Name</label><input type="text" placeholder="Enter name"></div>
+        <div class="ff"><label class="fl">Limit on</label><select><option>Individual transaction limits</option><option>Cumulative period limits</option></select></div>
+        <div class="ff"><label class="fl">Reward currency</label><select><option>Select currency</option><option>Points</option></select></div>
+        <div class="ff"><label class="fl">Limit value</label><input type="text" placeholder="e.g. 10,000"></div>
+        <div class="ff f2"><label class="fl">Currency limit based on (KPI)</label><select><option>Select KPI</option><option>Points earned</option><option>Bill amount</option><option>Quantity</option></select></div>
+        <div class="ff f2"><label class="fl">Scope</label><div style="display:flex;gap:14px;margin-top:4px"><label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer"><input type="radio" name="sc" checked style="accent-color:var(--accent)"> All transactions</label><label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer"><input type="radio" name="sc" style="accent-color:var(--accent)"> Filter transactions</label></div></div>
+        <div class="ff f2"><label class="fl">Promotions</label><select style="width:160px"><option>All</option><option>Specific promotions</option></select></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><button class="btn" onclick="closeM('m-limit')">Cancel</button><button class="btn btn-p" onclick="closeM('m-limit');toast('Limit added')">Add limit</button></div>
+  </div>
+</div>
+
+<!-- MODAL: PAYMENT METHOD -->
+<div class="modal-overlay" id="m-payment">
+  <div class="modal">
+    <div class="modal-hdr"><div><div class="modal-title">Add payment method</div><div class="modal-sub">Define a payment method for points allocation</div></div><button class="modal-x" onclick="closeM('m-payment')">×</button></div>
+    <div class="modal-body">
+      <div class="fg">
+        <div class="ff f2"><label class="fl">Method name</label><input type="text" placeholder="e.g. Credit card"></div>
+        <div class="ff"><label class="fl">Payment mode</label><select><option>Select mode</option><option>Cash</option><option>Upi</option><option>Card</option><option>Net banking</option></select></div>
+        <div class="ff"><label class="fl">Attribute (optional)</label><input type="text" placeholder="e.g. okhsbc"></div>
+        <div class="ff"><label class="fl">Value (optional)</label><input type="text" placeholder="e.g. phonepe"></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><button class="btn" onclick="closeM('m-payment')">Cancel</button><button class="btn btn-p" onclick="closeM('m-payment');toast('Payment method added')">Add method</button></div>
+  </div>
+</div>
+
+<!-- MODAL: CUSTOM FIELD -->
+<div class="modal-overlay" id="m-cf">
+  <div class="modal">
+    <div class="modal-hdr"><div><div class="modal-title">Create custom field</div><div class="modal-sub">Add a metadata field to promotions</div></div><button class="modal-x" onclick="closeM('m-cf')">×</button></div>
+    <div class="modal-body">
+      <div class="fg">
+        <div class="ff f2"><label class="fl">Field name</label><input type="text" placeholder="e.g. Campaign code"></div>
+        <div class="ff f2"><label class="fl">Type</label><select><option>String</option><option>Number</option><option>Boolean</option><option>Date</option></select></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><button class="btn" onclick="closeM('m-cf')">Cancel</button><button class="btn btn-p" onclick="closeM('m-cf');toast('Field created')">Create field</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function nav(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function tog(label) {
+  const cb = label.querySelector('input[type="checkbox"]');
+  if (cb && !cb.disabled) cb.checked = !cb.checked;
+}
+function selRad(label, name) {
+  document.querySelectorAll('.radio-opt').forEach(o => {
+    if (o.querySelector(`input[name="${name}"]`)) o.classList.remove('sel');
+  });
+  label.classList.add('sel');
+}
+function openM(id) { document.getElementById(id).classList.add('open'); }
+function closeM(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg || 'Changes saved';
+  t.style.opacity = '1'; t.style.transform = 'translateY(0)';
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(8px)'; }, 2200);
+}
+let dragSrc = null;
+document.querySelectorAll('.drag-item').forEach(item => {
+  item.addEventListener('dragstart', () => { dragSrc = item; item.classList.add('dragging'); });
+  item.addEventListener('dragend', () => item.classList.remove('dragging'));
+  item.addEventListener('dragover', e => e.preventDefault());
+  item.addEventListener('drop', e => {
+    e.preventDefault();
+    if (dragSrc && dragSrc !== item) {
+      const list = item.parentNode;
+      const items = [...list.children];
+      const fi = items.indexOf(dragSrc), ti = items.indexOf(item);
+      list.insertBefore(dragSrc, fi < ti ? item.nextSibling : item);
+    }
+  });
+});
+function toggleAcc(id) {
+  const body = document.getElementById(id);
+  const chev = document.getElementById('chev-' + id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+function addPill(sel, containerId, selId) {
+  const val = sel.value;
+  if (!val) return;
+  const container = document.getElementById(containerId);
+  const addSel = document.getElementById(selId);
+  const pill = document.createElement('span');
+  pill.className = 'badge b-info';
+  pill.style.cssText = 'gap:5px';
+  pill.innerHTML = val + ' <span style="cursor:pointer;opacity:.7" onclick="removePill(this,\'' + containerId + '\',\'' + selId + '\')">×</span>';
+  container.insertBefore(pill, addSel);
+  const opt = sel.querySelector(`option[value="${val}"]`);
+  if (opt) opt.remove();
+  sel.value = '';
+}
+function removePill(x, containerId, selId) {
+  const pill = x.parentElement;
+  const text = pill.textContent.replace('×','').trim();
+  pill.remove();
+  const addSel = document.getElementById(selId);
+  const opt = document.createElement('option');
+  opt.value = text; opt.textContent = text;
+  addSel.appendChild(opt);
+}
+function addActivityPill(sel) {
+  const val = sel.value;
+  if (!val) return;
+  const container = document.getElementById('activity-pills');
+  const pill = document.createElement('span');
+  pill.className = 'badge b-info';
+  pill.style.cssText = 'gap:5px';
+  pill.innerHTML = val + ' <span style="cursor:pointer;opacity:.7" onclick="removeActivityPill(this)">×</span>';
+  container.insertBefore(pill, sel);
+  const opt = sel.querySelector(`option[value="${val}"]`);
+  if (opt) opt.remove();
+  sel.value = '';
+}
+function removeActivityPill(x) {
+  const pill = x.parentElement;
+  const text = pill.textContent.replace('×','').trim();
+  pill.remove();
+  const addSel = document.getElementById('activity-add');
+  const opt = document.createElement('option');
+  opt.value = text; opt.textContent = text;
+  addSel.appendChild(opt);
+}
+</script>
+</body>
+</html>

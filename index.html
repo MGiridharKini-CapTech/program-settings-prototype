@@ -795,36 +795,7 @@ tbody tr:hover td { background: var(--surface2); }
     </div>
   </div>
 
-  <!-- Configuration limits -->
-  <div class="card">
-    <div class="card-header"><div class="card-header-left"><div class="card-title">Configuration limits</div><div class="card-desc">Set guardrails to prevent overly complex promotion and milestone configurations</div></div></div>
-    <div class="card-body" style="padding-top:16px;padding-bottom:16px">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <div>
-          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max activities per promotion</div>
-          <input type="number" value="10" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
-        </div>
-        <div>
-          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max cycles (based on type)</div>
-          <input type="number" value="5" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
-        </div>
-        <div>
-          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max conditions per activity</div>
-          <input type="number" value="8" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
-        </div>
-        <div>
-          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max actions per activity</div>
-          <input type="number" value="6" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
-        </div>
-        <div>
-          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max uploads for individual targets</div>
-          <input type="number" value="3" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
-        </div>
-      </div>
-    </div>
-    <div class="card-footer"><button class="btn btn-p" onclick="toast('Milestone settings saved')">Save</button></div>
-  </div>
-</div>
+  
 
 <!-- FRIENDS & FAMILY -->
 <div class="section" id="sec-friends">
@@ -997,6 +968,37 @@ tbody tr:hover td { background: var(--surface2); }
       </table>
     </div>
     <div class="card-footer"><button class="btn btn-p" onclick="toast('Promotion settings saved')">Save</button></div>
+  </div>
+</div>
+
+  <!-- Configuration limits -->
+  <div class="card">
+    <div class="card-header"><div class="card-header-left"><div class="card-title">Configuration limits</div><div class="card-desc">Set guardrails to prevent overly complex promotion and milestone configurations</div></div></div>
+    <div class="card-body" style="padding-top:16px;padding-bottom:16px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max activities per promotion</div>
+          <input type="number" value="10" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max cycles (based on type)</div>
+          <input type="number" value="5" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max conditions per activity</div>
+          <input type="number" value="8" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max actions per activity</div>
+          <input type="number" value="6" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:6px">Max uploads for individual targets</div>
+          <input type="number" value="3" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text)">
+        </div>
+      </div>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Milestone settings saved')">Save</button></div>
   </div>
 </div>
 

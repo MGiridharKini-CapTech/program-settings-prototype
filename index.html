@@ -696,7 +696,9 @@ tbody tr:hover td { background: var(--surface2); }
       <div class="card-header-left">
         <div class="card-title">
           Retro configuration
-          
+          <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:400;color:var(--text-2);border:1px solid var(--border-strong);border-radius:20px;padding:2px 9px;margin-left:4px">
+            <span style="font-size:12px">🌐</span> Global override available
+          </span>
         </div>
         <div class="card-desc">Configure retroactive target tracking behaviour</div>
       </div>
@@ -793,9 +795,9 @@ tbody tr:hover td { background: var(--surface2); }
         <label class="toggle" onclick="tog(this)"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
       </div>
     </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Milestone settings saved')">Save</button></div>
   </div>
-
-  
+</div>
 
 <!-- FRIENDS & FAMILY -->
 <div class="section" id="sec-friends">
@@ -958,22 +960,8 @@ tbody tr:hover td { background: var(--surface2); }
 
   <div class="card">
     <div class="card-header">
-      <div class="card-header-left"><div class="card-title">Custom fields</div><div class="card-desc">Add metadata fields to your promotions</div></div>
-      <button class="btn" onclick="openM('m-cf')">+ Create custom field</button>
+      <div class="card-header-left"><div class="card-title">Configuration limits</div><div class="card-desc">Set guardrails to prevent overly complex promotion configurations</div></div>
     </div>
-    <div class="card-body" style="padding-bottom:8px">
-      <table>
-        <thead><tr><th>Name</th><th>Type</th><th></th></tr></thead>
-        <tbody><tr><td style="font-weight:500">RR</td><td><span class="badge b-def">String</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-del">Delete</button></div></td></tr></tbody>
-      </table>
-    </div>
-    <div class="card-footer"><button class="btn btn-p" onclick="toast('Promotion settings saved')">Save</button></div>
-  </div>
-</div>
-
-  <!-- Configuration limits -->
-  <div class="card">
-    <div class="card-header"><div class="card-header-left"><div class="card-title">Configuration limits</div><div class="card-desc">Set guardrails to prevent overly complex promotion and milestone configurations</div></div></div>
     <div class="card-body" style="padding-top:16px;padding-bottom:16px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
         <div>
@@ -998,7 +986,20 @@ tbody tr:hover td { background: var(--surface2); }
         </div>
       </div>
     </div>
-    <div class="card-footer"><button class="btn btn-p" onclick="toast('Milestone settings saved')">Save</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left"><div class="card-title">Custom fields</div><div class="card-desc">Add metadata fields to your promotions</div></div>
+      <button class="btn" onclick="openM('m-cf')">+ Create custom field</button>
+    </div>
+    <div class="card-body" style="padding-bottom:8px">
+      <table>
+        <thead><tr><th>Name</th><th>Type</th><th></th></tr></thead>
+        <tbody><tr><td style="font-weight:500">RR</td><td><span class="badge b-def">String</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-del">Delete</button></div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="card-footer"><button class="btn btn-p" onclick="toast('Promotion settings saved')">Save</button></div>
   </div>
 </div>
 
